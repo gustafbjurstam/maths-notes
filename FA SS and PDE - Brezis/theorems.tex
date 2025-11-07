@@ -50,7 +50,7 @@ bjurstam@kth.se\\
 \end{proposition}
 
 \begin{theorem}[Hahn-Banach, 1st geometric]
-    Let $E$ be a normed vector space, and let $A,B\subset E$ be two nonempty convex subsets such that $A\cap B = \empty$. Assume $A$ is open, then there exists a closed hyperplane $H$ that separates $A$ and $B$.
+    Let $E$ be a normed vector space, and let $A,B\subset E$ be two nonempty convex subsets such that $A\cap B = \eset$. Assume $A$ is open, then there exists a closed hyperplane $H$ that separates $A$ and $B$.
 \end{theorem}
 
 \begin{lemma}
@@ -62,7 +62,7 @@ bjurstam@kth.se\\
 \end{lemma}
 
 \begin{theorem}[Hahn-Banach, 2nd geometric]
-    Let $E$ be a normed vector space, and let $A,B\subset E$ be two nonempty convex subsets such that $A\cap B = \empty$. Assume $A$ is closed and $B$ is compact, then there exists a closed hyperplane that strictly separates $A$ and $B$.
+    Let $E$ be a normed vector space, and let $A,B\subset E$ be two nonempty convex subsets such that $A\cap B = \eset$. Assume $A$ is closed and $B$ is compact, then there exists a closed hyperplane that strictly separates $A$ and $B$.
 \end{theorem}
 
 \begin{corollary}
@@ -72,4 +72,12 @@ bjurstam@kth.se\\
 \begin{proposition}
     Let $E$ be a normed vector space, and suppose $M$ is a linear subspace of $E$. Then $(M^\perp)^\perp = \closure{M}$. Furthermore, let $N$ be a linear subset of $E\dual$, then $(N^\perp)^\perp \supset \closure{N}$.
 \end{proposition}
+
+\begin{proposition}
+    Let $E$ be a normed vector space, and assume $\phi: E \to (-\infty,\infty]$ be a function such that $D(\phi)\neq \eset$. Assume further that, $\phi$ is convex and lower semicontinuous. Then $\phi\dual \not\equiv \infty$, and $\phi$ is bounded below by an affine continuous function.
+\end{proposition}
+
+\begin{theorem}[Fenchel-Moreau]
+    Let $E$ be a normed vector space, and that $\phi:E\to(-\infty,\infty]$ is convex, lower semicontinuous, and $D(\phi)\neq\eset$. Then $\phi\bidual=\phi$.
+\end{theorem}
 \end{document}

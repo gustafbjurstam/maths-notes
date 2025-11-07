@@ -83,6 +83,32 @@ bjurstam@kth.se\\
 \end{definition}
 
 \begin{definition}
-    Let $E$ be a set, and let $\varphi:E\to (-\infty,\infty]$. We denote $D(\varphi) = \set{x\in E: \varphi(x)<\infty}$, and define the \textit{epigraph} of $\varphi$ as $\epi\varphi = \set{[x, \lambda]\in E \times \real:\varphi(x)\leq \lambda }$.
+    Let $E$ be a set, and let $\varphi:E\to (-\infty,\infty]$. We denote $$D(\varphi) = \set{x\in E: \varphi(x)<\infty},$$ and define the \textit{epigraph} of $\varphi$ as $$\epi\varphi = \set{[x, \lambda]\in E \times \real:\varphi(x)\leq \lambda }.$$
+\end{definition}
+
+\begin{definition}
+    Let $E$ be a topological space, a function $\phi:E\to (-\infty,\infty]$ is said to be \textit{lower semicontinuous} if for every $\lambda \in \real$ the set 
+    \begin{equation*}
+        [\phi\leq \lambda] = \set{x\in E: \phi(x)\leq \lambda}
+    \end{equation*}
+    is closed.
+\end{definition}
+
+\begin{definition}
+    Let $E$ be a vector space, a function $\phi: E\to (-\infty,\infty]$ is \textit{convex} if 
+    \begin{equation*}
+        \phi(tx+(1-t)y) \leq t\phi(x) + (1-t)\phi(y), \qquad \forall x,y\in E, \quad \forall t\in (0,1).
+    \end{equation*}
+\end{definition}
+
+\begin{definition}
+    Let $E$ be a normed vector space, and assume $\phi: E \to (-\infty,\infty]$ be a function such that $D(\phi)\neq \eset$. We define the \textit{conjugate function} $\phi\dual : E\dual \to (-\infty,\infty]$ to be 
+    \begin{equation*}
+        \phi\dual(f) = \sup_{x\in E}\set{\inner{f}{x}- \phi(x)}.
+    \end{equation*}
+    Sometimes $\phi\dual$ is called the \textit{Legendre transform of $\phi$}. Iterating the $\star$ operation we obtain $\phi\bidual$ defined on $E\bidual$, but we choose to restrict it to $E$, so that 
+    \begin{equation*}
+        \phi\bidual(x) = \sup_{f\in E\dual} \set{\inner{f}{x} - \phi\dual(f)}.
+    \end{equation*}
 \end{definition}
 \end{document}
