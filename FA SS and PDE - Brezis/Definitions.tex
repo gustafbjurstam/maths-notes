@@ -4,9 +4,9 @@
 
 \begin{document}
 \begin{center}
-\textbf{\large Definitions used in Brezis' \textit{Functional Analysis, Sobolev Spaces and Partial Differential Equations} (first edition)} \\
-Gustaf Bjurstam\\
-bjurstam@kth.se\\
+    \textbf{\large Definitions used in Brezis' \textit{Functional Analysis, Sobolev Spaces and Partial Differential Equations} (first edition)} \\
+    Gustaf Bjurstam\\
+    bjurstam@kth.se\\
 \end{center}
 \section*{Preliminaries -- not in the book}
 \begin{definition}
@@ -17,13 +17,13 @@ bjurstam@kth.se\\
 \begin{definition}
     Let $E$ be a vector space over $\real$. A \textit{Minkowski functional} is a function $p:E\to\real$ satisfying
     \begin{align}
-        p(\lambda x) &= \lambda p(x), &\forall x\in E \text{ and } \lambda > 0.\\
-        p(x+y) &\leq p(x)+p(y), &\forall x,y\in E.
+        p(\lambda x) & = \lambda p(x), & \forall x\in E \text{ and } \lambda > 0. \\
+        p(x+y)       & \leq p(x)+p(y), & \forall x,y\in E.
     \end{align}
 \end{definition}
 
 \begin{definition}
-    Let $P$ be a set with a (partial) order relation $\leq$. A subset $Q\subseteq P$ is \textit{totally ordered} if for any pair $(a,b)$ in $Q$ at least one of $a\leq b$ and $b\leq a$ holds. 
+    Let $P$ be a set with a (partial) order relation $\leq$. A subset $Q\subseteq P$ is \textit{totally ordered} if for any pair $(a,b)$ in $Q$ at least one of $a\leq b$ and $b\leq a$ holds.
 \end{definition}
 
 \begin{definition}
@@ -35,11 +35,11 @@ bjurstam@kth.se\\
     \begin{equation*}
         \norm{f}_{E\dual} = \sup_{\substack{x\in E\\ \norm{x} \leq 1}} f(x).
     \end{equation*}
-    Given $f\in E\dual$ and $x\in E$ we may write $\inner{f}{x}$ instead of $f(x)$; we say that $\inner{}{}$ is the \textit{scalar product for the duality} $E\dual, E$. 
+    Given $f\in E\dual$ and $x\in E$ we may write $\inner{f}{x}$ instead of $f(x)$; we say that $\inner{}{}$ is the \textit{scalar product for the duality} $E\dual, E$.
 \end{definition}
 
 \begin{definition}
-    Let $E$ be a normed vector space over $\real$. For every $x_0\in E$, we set 
+    Let $E$ be a normed vector space over $\real$. For every $x_0\in E$, we set
     \begin{equation*}
         F(x_0) = \set{f_0\in E\dual : \norm{f_0} = \norm{x_0} \text{ and } \inner{f_0}{x_0} = \norm{x_0}^2}.
     \end{equation*}
@@ -51,7 +51,7 @@ bjurstam@kth.se\\
 \end{definition}
 
 \begin{definition}
-    Let $E$ be a normed vector space. Let $A,B\subset E$, we say that the hyperplane $H=[f=\alpha]$ \textit{separates} $A$ and $B$ if $f(x)\leq \alpha$ for all $x\in A$ and $f(x)\geq \alpha$ for all $x\in B$. If there is $\eps>0$ such that $f(x)\leq \alpha-\eps, \forall x\in A$ and $f(x)\geq \alpha+\eps, \forall x\in B$, we say that $H$ \textit{strictly separates} $A$ and $B$.  
+    Let $E$ be a normed vector space. Let $A,B\subset E$, we say that the hyperplane $H=[f=\alpha]$ \textit{separates} $A$ and $B$ if $f(x)\leq \alpha$ for all $x\in A$ and $f(x)\geq \alpha$ for all $x\in B$. If there is $\eps>0$ such that $f(x)\leq \alpha-\eps, \forall x\in A$ and $f(x)\geq \alpha+\eps, \forall x\in B$, we say that $H$ \textit{strictly separates} $A$ and $B$.
 \end{definition}
 
 \begin{definition}
@@ -67,7 +67,7 @@ bjurstam@kth.se\\
     \begin{equation*}
         \norm{\xi}_{E\bidual} = \sup_{\substack{f\in E\dual\\ \norm{f} \leq 1}} \inner{\xi}{f}.
     \end{equation*}
-    The \textit{canonical injection} $J:E\to E\bidual$ is defined as $Jx = \inner{f}{x}$, this 
+    The \textit{canonical injection} $J:E\to E\bidual$ is defined as $Jx = \inner{f}{x}$, this
 \end{definition}
 
 \begin{definition}
@@ -87,7 +87,7 @@ bjurstam@kth.se\\
 \end{definition}
 
 \begin{definition}
-    Let $E$ be a topological space, a function $\phi:E\to (-\infty,\infty]$ is said to be \textit{lower semicontinuous} if for every $\lambda \in \real$ the set 
+    Let $E$ be a topological space, a function $\phi:E\to (-\infty,\infty]$ is said to be \textit{lower semicontinuous} if for every $\lambda \in \real$ the set
     \begin{equation*}
         [\phi\leq \lambda] = \set{x\in E: \phi(x)\leq \lambda}
     \end{equation*}
@@ -95,20 +95,25 @@ bjurstam@kth.se\\
 \end{definition}
 
 \begin{definition}
-    Let $E$ be a vector space, a function $\phi: E\to (-\infty,\infty]$ is \textit{convex} if 
+    Let $E$ be a vector space, a function $\phi: E\to (-\infty,\infty]$ is \textit{convex} if
     \begin{equation*}
         \phi(tx+(1-t)y) \leq t\phi(x) + (1-t)\phi(y), \qquad \forall x,y\in E, \quad \forall t\in (0,1).
     \end{equation*}
 \end{definition}
 
 \begin{definition}
-    Let $E$ be a normed vector space, and assume $\phi: E \to (-\infty,\infty]$ be a function such that $D(\phi)\neq \eset$. We define the \textit{conjugate function} $\phi\dual : E\dual \to (-\infty,\infty]$ to be 
+    Let $E$ be a normed vector space, and assume $\phi: E \to (-\infty,\infty]$ be a function such that $D(\phi)\neq \eset$. We define the \textit{conjugate function} $\phi\dual : E\dual \to (-\infty,\infty]$ to be
     \begin{equation*}
         \phi\dual(f) = \sup_{x\in E}\set{\inner{f}{x}- \phi(x)}.
     \end{equation*}
-    Sometimes $\phi\dual$ is called the \textit{Legendre transform of $\phi$}. Iterating the $\star$ operation we obtain $\phi\bidual$ defined on $E\bidual$, but we choose to restrict it to $E$, so that 
+    Sometimes $\phi\dual$ is called the \textit{Legendre transform of $\phi$}. Iterating the $\star$ operation we obtain $\phi\bidual$ defined on $E\bidual$, but we choose to restrict it to $E$, so that
     \begin{equation*}
         \phi\bidual(x) = \sup_{f\in E\dual} \set{\inner{f}{x} - \phi\dual(f)}.
     \end{equation*}
 \end{definition}
+
+\newpage
+\section{The Uniform Boundedness Principle and the Closed Graph Theorem}
+
+
 \end{document}

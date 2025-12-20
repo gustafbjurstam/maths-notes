@@ -9,18 +9,18 @@
 
 \begin{document}
 \begin{center}
-\textbf{\large Theorems from Brezis' \textit{Functional Analysis, Sobolev Spaces and Partial Differential Equations} (first edition)} \\
-Gustaf Bjurstam\\
-bjurstam@kth.se\\
+    \textbf{\large Theorems from Brezis' \textit{Functional Analysis, Sobolev Spaces and Partial Differential Equations} (first edition)} \\
+    Gustaf Bjurstam\\
+    bjurstam@kth.se\\
 \end{center}
 
-\section{The Hahn-Banach Theorems. Introduction to Conjugate Convex Functions}
+\section{The Hahn-Banach Theorems. Introduction to Conjugate \\Convex Functions}
 \begin{theorem}[Hahn-Banach, analytic]
     Let $E$ be a vector space over $\real$, and let $p:E\to\real$ be a Minkowski functional. Let $G$ be a linear subspace of $E$ and let $g:G\to \real$ be a linear functional such that $g(x)\leq p(x)$ for all $x\in G$. There exists a linear functional $f:E\to \real$ such that
     \begin{equation*}
         f(x)=g(x),\, \forall x\in G,
     \end{equation*}
-    and 
+    and
     \begin{equation*}
         f(x)\leq p(x),\, \forall x\in E.
     \end{equation*}
@@ -66,7 +66,7 @@ bjurstam@kth.se\\
 \end{theorem}
 
 \begin{corollary}
-    Let $E$ be a normed vector space, and let $F\subset E$ be a linear subspace such that $\closure{F}\neq E$. Then there  is some $f\in E\dual\setminus\set{0}$ such that $\inner{f}{x} = 0$ for all $x\in F$. 
+    Let $E$ be a normed vector space, and let $F\subset E$ be a linear subspace such that $\closure{F}\neq E$. Then there  is some $f\in E\dual\setminus\set{0}$ such that $\inner{f}{x} = 0$ for all $x\in F$.
 \end{corollary}
 
 \begin{proposition}
@@ -80,4 +80,27 @@ bjurstam@kth.se\\
 \begin{theorem}[Fenchel-Moreau]
     Let $E$ be a normed vector space, and that $\phi:E\to(-\infty,\infty]$ is convex, lower semicontinuous, and $D(\phi)\neq\eset$. Then $\phi\bidual=\phi$.
 \end{theorem}
+
+\begin{theorem}
+    Let $E$ be a normed vector space. Suppose $\phi,\psi:E\to(-\infty,\infty]$ are two convex functions. Assume there is some $x_0\in D(\phi)\cap D(\psi)$ such that $\phi$ is continuous at $x_0$. Then
+    \begin{equation*}
+        \begin{aligned}
+            \inf_{x\in E} \phi(x)+\psi(x) & = \sup_{f\in E\dual} -\phi\dual(-f) -\psi\dual(f)  \\
+                                          & = \max_{f\in E\dual} -\phi\dual(-f) -\psi\dual(f)  \\
+                                          & = -\min_{f\in E\dual} \phi\dual(-f) +\psi\dual(f).
+        \end{aligned}
+    \end{equation*}
+\end{theorem}
+
+\begin{lemma}
+    If $C$ be a convex subset of a normed linear space $E$, then the interior of $C$ is convex. If additionally $C\neq \eset$, the closure of the interior of $C$ is the same as the closure of $C$.
+\end{lemma}
+
+\begin{theorem}[Krein-Milman]
+    Let $E$ be a normed vector space, and $K\subset E$ be a compact convex set. Then $K$ coincides with the closed convex hull of its extremal points.
+\end{theorem}
+
+\newpage
+\section{The Uniform Boundedness Principle and the Closed Graph Theorem}
+
 \end{document}
