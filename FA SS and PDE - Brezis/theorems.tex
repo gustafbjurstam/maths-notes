@@ -103,6 +103,46 @@
 \newpage
 \section{The Uniform Boundedness Principle and the Closed Graph Theorem}
 
+\begin{theorem}[Baire Category Theorem]
+    Let $X$ be a complete metric space and let $\set{X_n}_{n\leq1}$ be a sequence of closed subsets in $X$. Assume that
+    \begin{equation*}
+        \Int X_n = \eset.
+    \end{equation*}
+    Then 
+    \begin{equation*}
+        \Int\left(\bigcup_{n\geq 1} X_n\right) = \eset.
+    \end{equation*}
+\end{theorem}
 
+\begin{theorem}[Banach-Steinhaus, uniform boundedness principle]
+    Let $E$ and $F$ be Banach spaces and let $\set{T_i}_{i\in I}$ be a family of continuous linear operators from $E$ to $F$. Assume that 
+    \begin{equation*}
+        \sup_{i\in I} \norm{T_i x}_F < \infty \quad \forall x\in E.
+    \end{equation*}
+    Then 
+    \begin{equation*}
+        \sup_{i\in I} \norm{T}_{\Lscr(E,F)} < \infty.
+    \end{equation*}
+    In other words, there is $c>0$ such that $\norm{T_i x}_F \leq c \norm{x}_E$ for all $x\in E$ and $i\in I$.
+\end{theorem}
+
+\begin{corollary}
+    Let $E$ and $F$ be Banach spaces and let $\set{T_n}_{n\geq 1} \subset \Lcal(E,F)$ be a sequence such that for all $x\in E$,  $\set{T_n x}_{n\geq 1}$ converges to a limit denoted by $Tx$. Then we have
+    \begin{enumerate}[label=(\alph*)]
+        \item $\sup_n \norm{T_n}_{\Lscr(E,F)} < \infty$,
+        \item $T\in \Lcal(E,F)$, 
+        \item $\norm{T}_{\Lscr(E,F)} \leq \liminf_{n\to \infty} \norm{T_n}_{\Lscr(E,F)}.$
+    \end{enumerate}
+\end{corollary}
+\begin{corollary}
+    Let $G$ be a Banach space and let $B\subset G$. Assume that $\forall f\in G\dual$ the set $f(B) = \set{\inner{f}{x}: x\in B}$ is bounded. Then $B$ is bounded.
+\end{corollary}
+\begin{corollary}
+    Let $G$ be a Banach space and let $B\dual\subset G\dual$. Assume that $\forall x\in G$ the set $\inner{B\dual}{x} = \set{\inner{f}{x}: f\in B\dual}$ is bounded. Then $B\dual$ is bounded.
+\end{corollary}
+
+\begin{theorem}[Open Mapping Theorem]
+    Let $E,F$ be Banach spaces, and suppose $T\in \Lcal(E,F)$ is surjective. Then there is $c>0$ such that $T(B_E(0,1)) \supset B_F(0,c)$.
+\end{theorem}
 
 \end{document}
