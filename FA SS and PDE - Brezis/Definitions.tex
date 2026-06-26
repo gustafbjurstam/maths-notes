@@ -79,7 +79,7 @@
 \end{definition}
 
 \begin{definition}
-    Let $E$ be a normed vector space, and suppose $M$ is a linear subspace of $E$. We set $$M^\perp = \set{f\in E\dual : \inner{f}{x}=0 \forall x\in M}.$$ If $N$ is a linear subspace of $E\dual$, we set $$N^\perp = \set{x\in E: \inner{f}{x}=0 \forall f\in N}.$$ Note that $N^\perp$ is a subset of $E$ and not $E\bidual$. We call $M^\perp$ (or $N^\perp$) \textit{the space orthogonal to $M$ (or $N$)}.
+    Let $E$ be a normed vector space, and suppose $M$ is a linear subspace of $E$. We set $$M^\perp = \set{f\in E\dual : \inner{f}{x}=0\quad \forall x\in M}.$$ If $N$ is a linear subspace of $E\dual$, we set $$N^\perp = \set{x\in E: \inner{f}{x}=0 \quad\forall f\in N}.$$ Note that $N^\perp$ is a subset of $E$ and not $E\bidual$. We call $M^\perp$ (or $N^\perp$) \textit{the space orthogonal to $M$ (or $N$)}.
 \end{definition}
 
 \begin{definition}
@@ -114,6 +114,49 @@
 
 \newpage
 \section{The Uniform Boundedness Principle and the Closed Graph Theorem}
+\begin{definition}
+    Let $G\subset E$ be a closed subspace of a Banach space $E$. A subspace $L\subset E$ is called a \textit{topological complement of $G$} or simply \textit{complement of $G$} if 
+    \begin{enumerate}[label=(\roman*)]
+        \item $L$ is closed, 
+        \item $G\cap L = \set{0}$, and
+        \item $G+L=E$. 
+    \end{enumerate} 
+    We will also call $G$ and $L$ \textit{complementary subspaces} of $E$.
+\end{definition}
 
+\begin{definition}
+    Let $E,F$ be normed real vector spaces, and $T\in \Lcal(E,F)$. A \textit{right inverse} of $T$ is an operator $S\in \Lcal(F,E)$ such that $T\circ S= I_F$ and a \textit{left inverse} of $T$ is an operator $S\in \Lcal(F,E)$ such that $S\circ T = I_E$.
+\end{definition}
+
+\begin{definition}
+    Let $E$ and $F$ be Banach spaces. An \textit{unbounded linear operator} from $E$ into $F$ is a linear map $A:D(A)\subset E\to F$ defined on a linear subspace $D(A)\subset E$ with values in $F$. The set $D(A)$ is called the \textit{domain} of $A$. One says that $A$ is \textit{bounded} or \textit{continuous} if $D(A) = E$ and there is a constant $c\geq 0$ such that $\norm{Au} \leq c\norm{u}$ for all $u\in E$. The norm of a bounded linear operator is defined by 
+    \begin{equation*}
+        \norm{A}_{\Lscr(E,F)} = \sup_{u\in E\setminus\set{0}} \frac{\norm{Au}}{\norm{u}}.
+    \end{equation*} 
+\end{definition}
+
+\begin{definition}
+    Let $E$ and $F$ be Banach spaces, and let $A:D(A)\subset E \to F$ be a linear operator. We have the following definitions and notation:
+    \begin{enumerate}[label=(\roman*)]
+        \item The \textit{graph} of $A$ is the set $G(A) = \set{(u,Au) : u\in D(A)}\subset E\times F$,
+        \item the \textit{range} of $A$ is the set $R(A) = \set{Au : u\in D(A)}\subset F$, and 
+        \item the \textit{kernel} of $A$ is the set $N(A) = \set{u\in D(a) : Au = 0} \subset E$.
+    \end{enumerate}
+    A map $A$ is said to be \textit{closed} if $G(A)$ is closed in $E\times F$. 
+\end{definition}
+
+\begin{definition}
+    Let $A:E\to F$ be an unbounded linear operator that is \textit{densely defined} (meaning $D(A)$ is dense in $E$). We define the \textit{adjoint} $A\dual : D(A\dual) \subset F\dual \to E\dual$ by 
+    \begin{itemize}
+        \item $D(A\dual) = \set{v\in F\dual: \exists c\geq 0 \text{ such that } \abs{\inner{v}{Au}}\leq c\norm{u} \quad \forall u \in D(A)}$.
+        \item For $v\in D(A\dual)$,  define $g:D(A) \to \real$ by $g(u) = \inner{v}{Au}$. By Hahn-Banach, there is a unique extension $f\in E\dual$.
+        \item For any $v\in D(A\dual)$, set $A\dual v = f$. 
+    \end{itemize}
+    In brief, the fundamental relation is 
+    \begin{equation*}
+        \inner{v}{Au}_{F\dual, F} = \inner{A\dual v}{u}_{E\dual, E} \quad \forall u\in D(A) \quad \forall v \in D(A\dual).
+    \end{equation*}
+    If $A$ is a bounded linear operator, then so is $A\dual$, and $\norm{A}_{\Lscr(E,F)} = \norm{A\dual}_{\Lscr(F\dual, E\dual)}$.
+\end{definition}
 
 \end{document}

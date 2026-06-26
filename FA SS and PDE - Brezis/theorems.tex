@@ -145,4 +145,83 @@
     Let $E,F$ be Banach spaces, and suppose $T\in \Lcal(E,F)$ is surjective. Then there is $c>0$ such that $T(B_E(0,1)) \supset B_F(0,c)$.
 \end{theorem}
 
+\begin{corollary}
+    Let $E$ and $F$ be two Banach spaces and let $T\in \Lcal(E,F)$ be bijective. Then $T^{-1} \in \Lcal(F,E)$. 
+\end{corollary}
+
+\begin{corollary}
+    Let $E$ be a vector space with two norms $\norm{\cdot}_1,\norm{\cdot}_2$. Assume $E$ is a Banach space for both norms and that there exists a $C$ such that $\norm{\cdot}_1 \leq C \norm{\cdot}_2$. Then the two norms are equivalent, i.e. there is also $c$ such that $\norm{\cdot}_2 \leq c \norm{\cdot}_1$.
+\end{corollary}
+
+\begin{theorem}[Closed Graph Theorem]
+    Let $E$ and $F$ be Banach spaces. Ant let $T:E\to F$ be a linear operator. Assume the graph of $T$ $G(T) = \set{(x,Tx) : x\in E}$ is closed in $E\times F$, then $T$ is continuous.
+\end{theorem}
+
+\begin{theorem}
+    Suppose $E$ is a Banach space, and let $G,L$ be closed linear subspaces of $E$ such that $G+L$ is closed. Then there exists $C\geq0$ such that
+    \begin{equation*}
+        \begin{cases}
+            \text{every } z\in G+L \text{ admits a decomposition of the form} \\
+            z= x+y \text{ with } x\in G, y\in L, \norm{x},\norm{y} \leq C \norm{z}. 
+        \end{cases}
+    \end{equation*}
+\end{theorem}
+
+\begin{corollary}
+    Suppose $E$ is a Banach space, and let $G,L$ be closed linear subspaces of $E$ such that $G+L$ is closed. Then there is $C>0$ such that 
+    \begin{equation*}
+        \dist(x, G\cap L) \leq C\left(\dist(x, G) + \dist(x, L)\right) \quad x\in E.
+    \end{equation*}
+\end{corollary}
+
+\begin{theorem}
+    Assume that $T\in \Lcal(E,F)$ is surjective. The following properties are equivalent:
+    \begin{enumerate}[label=(\roman*)]
+        \item $T$ admits a right inverse.
+        \item $N(T) = T^{-1}(0)$ admits a complement in $E$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{theorem}
+    Assume that $T\in \Lcal(E,F)$ is injective. The following properties are equivalent:
+    \begin{enumerate}[label=(\roman*)]
+        \item $T$ admits a left inverse.
+        \item $R(T) = T(E)$ is closed and admits a complement in $F$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proposition}
+    Let $G,L$ be closed subspaces of $E$. Then
+    \begin{equation*}
+        \begin{aligned}
+            G\cap L &= (G^\perp + L^\perp)^\perp,\\
+            G^\perp \cap L^\perp &= (G + L)^\perp.
+        \end{aligned}
+    \end{equation*}
+\end{proposition}
+
+\begin{corollary}
+    Let $G,L$ be closed subspaces of $E$. Then
+    \begin{equation*}
+        \begin{aligned}
+            (G\cap L^\perp) &\supset \overline{G^\perp + L^\perp},\\
+            (G^\perp \cap L^\perp)^\perp &= \overline{G + L}.
+        \end{aligned}
+    \end{equation*}
+\end{corollary}
+
+\begin{theorem}
+    Let $G,L$ be closed subspaces of a Banach space $E$. The following properties are equivalent:
+    \begin{enumerate}[label=(\alph*)]
+        \item $G+L$ is closed in $E$,
+        \item $G^\perp+L^\perp$ is closed in $E\dual$,
+        \item $G+L = (G^\perp\cap L^\perp)^\perp$,
+        \item $G^\perp+L^\perp = (G\cap L)^\perp$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proposition}
+    Let $A:D(A)\subset E \to F$ be an unbounded linear operator that is densely defined. Then $A\dual$ is closed.
+\end{proposition}
+
 \end{document}
