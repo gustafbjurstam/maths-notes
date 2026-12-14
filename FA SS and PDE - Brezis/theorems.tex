@@ -170,7 +170,7 @@
 \begin{corollary}
     Suppose $E$ is a Banach space, and let $G,L$ be closed linear subspaces of $E$ such that $G+L$ is closed. Then there is $C>0$ such that 
     \begin{equation*}
-        \dist(x, G\cap L) \leq C\left(\dist(x, G) + \dist(x, L)\right) \quad x\in E.
+        \dist(x, G\cap L) \leq C\left(\dist(x, G) + \dist(x, L)\right) \quad \forall x\in E.
     \end{equation*}
 \end{corollary}
 
@@ -224,4 +224,54 @@
     Let $A:D(A)\subset E \to F$ be an unbounded linear operator that is densely defined. Then $A\dual$ is closed.
 \end{proposition}
 
+\newpage
+\section{Weak Topologies. Reflexive Spaces. Separable Spaces. Uniform Convexity}
+
+\begin{lemma}
+    If the family of sets $\F_\cap = \set{U_\lambda: \lambda\in\Lambda}$ is stable under finite intersections, then the family $\F = \set{\bigcup_{\lambda\in \Lambda^*} U_\lambda:\Lambda^*\subseteq\Lambda, U_\lambda \in \F_\cap}$ of arbitrary unions of sets in $\F_\cap$ is also stable under finite intersections. 
+\end{lemma}
+\begin{proof}
+    Set $A_1 = \bigcup_{i\in\Lambda_1} U_i$, and $A_2 = \bigcup_{j\in\Lambda_2} U_j$. Then, clearly
+    \begin{equation*}
+        \begin{aligned}
+            A_1\cap A_2 &= \set{x:\exists i,j \text{ such that } x\in U_i,x\in U_j} \\
+                        &= \underset{\substack{i\in\Lambda_1, \\ j\in\Lambda_2}}{\bigcup} \left(U_i\cap U_j\right).
+        \end{aligned}
+    \end{equation*}
+    Since for each $i,j$ the set $U_i\cap U_j$ belongs to $\F_\cap$, $A_1\cap A_2$ is a union of sets in $\F_\cap$, meaning that $A_1\cap A_2\in \F$. For arbitrary finite intersections simply do one intersection at a time to conclude that the statement holds.
+\end{proof}
+
+\begin{proposition}
+    Let $\set{x_n}$ be a sequence in $X$, and let $\T$ be the weakest topology associated with $\set{\phi_i:X\to Y_i}_{i\in I}$. Then $x_n\overset{\T}{\to} x$ if and only if $\phi_i(x_n) \to \phi_i(x)$ in $Y_i$ for every $i\in I$.
+\end{proposition}
+
+\begin{proposition}
+    Let $Z$ be a topological space and let $\psi:Z\to X$, equipping $X$ with the weakest topology associated with $\set{\phi_i:X\to Y_i}_{i\in I}$. Then $\psi$ is continuous if and only of $\phi_i\circ \psi:Z\to Y_i$ is continuous for every $i\in I$.
+\end{proposition}
+
+\begin{proposition}
+    Let $E$ be a Banach space. The weak topology $\sigma(E,E\dual)$ is Hausdorff. 
+\end{proposition}
+
+\begin{proposition}
+    Let $E$ be a Banach space and take $x_0\in E$. Given $\eps>0$ and a finite set $\set{f_1,\dots, f_n}$ in $E\dual$, consider $V = V(f_1,\dots, f_n; \eps) = \set{x\in E : \abs{\inner{f_i}{x-x_0}} < \eps \, \forall i=1,\dots, n}$. Then $V$ is a neighbourhood of $x_0$ in the topology $\sigma(E,E\dual)$. Moreover, we obtain a basis of neighbourhoods of $x_0$ for $\sigma(E,E\dual)$ by varying $\eps, n$ and the $f_i\in E\dual$. 
+\end{proposition}
+
+\begin{proposition}
+    Let $E$ be a Banach space, and let $\set{x_n}$ be a sequence in $E$. Then
+    \begin{enumerate}[label=(\roman*)]
+        \item $x\weakto x \Longleftrightarrow \inner{f}{x_n}\to \inner{f}{x} \, \forall f\in E\dual$.
+        \item If $x_n\to x$, then $x_n\weakto x$.
+        \item If $x_n \weakto x$, then $\set{\norm{x_n}}$ is bounded and $\norm{x} \leq \liminf \norm{x_n}$.
+        \item If $x_n \weakto x$ and $f_n \to f$, then $\inner{f_n}{x_n} \to \inner{f}{x}$.
+    \end{enumerate}
+\end{proposition}
+
+\begin{proposition}
+    If $E$ is a finite dimensional vector space, then the usual topology and $\sigma(E,E\dual)$ are the same. In particular, $x_n\weakto x$ if and only if $x_n\to x$.
+\end{proposition}
+
+\begin{theorem}
+    Let $C$ be a convex subset of the Banach space $E$. Then $C$ is closed in $\sigma(E,E\dual)$ if and only if it is closed in the usual topology.
+\end{theorem}
 \end{document}

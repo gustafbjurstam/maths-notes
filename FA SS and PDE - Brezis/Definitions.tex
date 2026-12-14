@@ -2,6 +2,24 @@
 
 \input{../mathsnotes.tex}
 
+\newtheoremstyle{aside}% name
+  {}% Space above (empty = default)
+  {}% Space below (empty = default)
+  {\itshape}% Body font (use \normalfont for upright text)
+  {}% Indent amount
+  {\bfseries}% Theorem head font
+  {.}% Punctuation after theorem head
+  { }% Space after theorem head
+  {\thmname{#1}\thmnote{ (#3)}}% Prints the custom title
+
+\newtheorem*{asideenv}{\asidetitle}
+\newcommand{\asidetitle}{Aside} % Default fallback title
+
+\newenvironment{aside}[1][Aside]
+  {\renewcommand{\asidetitle}{#1}\begin{asideenv}}
+  {\end{asideenv}}
+
+
 \begin{document}
 \begin{center}
     \textbf{\large Definitions used in Brezis' \textit{Functional Analysis, Sobolev Spaces and Partial Differential Equations} (first edition)} \\
@@ -158,5 +176,24 @@
     \end{equation*}
     If $A$ is a bounded linear operator, then so is $A\dual$, and $\norm{A}_{\Lscr(E,F)} = \norm{A\dual}_{\Lscr(F\dual, E\dual)}$.
 \end{definition}
+
+\newpage
+\section{Weak Topologies. Reflexive Spaces. Separable Spaces. Uniform Convexity}
+
+\begin{aside}[Definition (Weakest topology)]
+    Let $X$ be a set and $\set{Y_i}_{i\in I}$ be a collection of topological spaces. For a sequence of maps $\phi_i:X\to Y_i$, the \textit{weakest topology} associated with $\set{\phi_i}_{i\in I}$ is the topology $\mathscr{T}$ on $X$ such that $\phi_i$ is continuous for all $i\in I$ and no other topology on $X$ satisfies this while having fewer open sets.
+\end{aside}
+
+\begin{definition}[Weak topology $\sigma(E, E\dual)$]
+    Let $E$ be a Banach space, and consider the collection of linear functionals $\set{\phi_f: \phi_f(x) = \inner{f}{x}}_{f\in E\dual}$. The \textit{weak topology} $\sigma(E,E\dual)$ on $E$ is the weakest topology associated with $\set{\phi_f}_{f\in E\dual}$. 
+\end{definition}
+
+\begin{aside}[Definition (Hausdorff space)]
+    A topological space $X$ is called a \textit{Hausdorff space} if for every pair of distinct $x,y\in X$ there are open sets $U,V\subset X$ such that $x\in U, y\in V$ and $U\cap V = \eset$.
+\end{aside}
+
+\begin{aside}[Notation]
+    If a sequence $\set{x_n}$ converges to $x\in E$ in the topology $\sigma(E,E\dual)$ we write $x\weakto x$.
+\end{aside}
 
 \end{document}
